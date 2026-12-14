@@ -162,7 +162,7 @@ async function setupPayPalButton(instance) {
     closeModal(); // Close the custom modal right away…
     try {
       // …then open the real PayPal payment session in a new popup window.
-      await session.start({ presentationMode: "popup" }, createOrder());
+      await session.start({ presentationMode: "auto" }, createOrder());
     } catch (error) {
       console.error("PayPal session start error:", error);
       showError("Couldn't open PayPal. Check your popup blocker and try again.");
